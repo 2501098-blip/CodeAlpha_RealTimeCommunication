@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register — ConnectFlow</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body class="auth-page">
+
+<div class="auth-box">
+  <div class="auth-logo">⬡ ConnectFlow</div>
+  <p class="auth-sub">Create your account</p>
+
+  <input type="text" id="name" placeholder="Full name"/>
+  <input type="email" id="email" placeholder="Email address"/>
+  <input type="password" id="password" placeholder="Password (min 6 chars)"/>
+
+  <div id="errorMsg" class="error-msg hidden"></div>
+
+  <button class="btn-primary w-full" id="registerBtn">Create Account</button>
+
+  <p class="auth-link">
+    Already have an account?
+    <a href="login.html">Sign in</a>
+  </p>
+</div>
+
+<script>
+  if (localStorage.getItem('token')) window.location.href = 'index.html';
+
+  document.getElementById('registerBtn').addEventListener('click', async () => {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const errEl = document.getElementById('errorMsg');
+
+    if (!name || !email || !password) {
+      errEl.textContent = 'Please fill all fields';
+      errEl.classList.remove('hidden');
+      return;
+    }
+
+    const res = await fetch('/api/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, password })
+    });
+
+    const data = await res.json();
+    if (data.token) {
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('user', JSON.stringify(data));
+      window.location.href = 'index.html';
+    } else {
+      errEl.textContent = data.message || 'Registration failed';
+      errEl.classList.remove('hidden');
+    }
+  });
+</script>
+</body>
+</html>

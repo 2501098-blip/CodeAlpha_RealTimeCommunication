@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Room — ConnectFlow</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.socket.io/4.6.2/socket.io.min.js"></script>
+</head>
+<body class="room-page">
+
+<!-- ── Top Bar ── -->
+<div class="room-topbar">
+  <div class="nav-logo">⬡ ConnectFlow</div>
+  <div class="room-info">
+    <span id="roomNameDisplay"></span>
+    <span class="room-id-badge" id="roomIdDisplay"></span>
+  </div>
+  <button class="btn-danger" id="leaveBtn">Leave Room</button>
+</div>
+
+<!-- ── Main Layout ── -->
+<div class="room-layout">
+
+  <!-- Video Grid -->
+  <div class="video-section">
+    <div class="video-grid" id="videoGrid">
+      <!-- Local video -->
+      <div class="video-wrapper" id="localWrapper">
+        <video id="localVideo" autoplay muted playsinline></video>
+        <span class="video-label" id="localLabel">You</span>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="ctrl-btn" id="micBtn" title="Toggle Mic">🎤</button>
+      <button class="ctrl-btn" id="camBtn" title="Toggle Camera">📹</button>
+      <button class="ctrl-btn" id="screenBtn" title="Share Screen">🖥️</button>
+      <button class="ctrl-btn active-tab" id="chatTabBtn" title="Chat">💬</button>
+      <button class="ctrl-btn" id="whiteboardTabBtn" title="Whiteboard">🎨</button>
+      <button class="ctrl-btn danger" id="endBtn" title="Leave">📵</button>
+    </div>
+  </div>
+
+  <!-- Side Panel -->
+  <div class="side-panel" id="sidePanel">
+
+    <!-- Chat Tab -->
+    <div class="tab-content" id="chatTab">
+      <div class="panel-header">
+        <span>💬 Chat</span>
+        <label class="file-label" for="fileInput">📎</label>
+        <input type="file" id="fileInput" hidden/>
+      </div>
+      <div class="messages" id="messages"></div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Type a message..."/>
+        <button class="btn-send" id="sendBtn">➤</button>
+      </div>
+    </div>
+
+    <!-- Whiteboard Tab -->
+    <div class="tab-content hidden" id="whiteboardTab">
+      <div class="panel-header">
+        <span>🎨 Whiteboard</span>
+        <div class="wb-tools">
+          <input type="color" id="colorPicker" value="#6366f1" title="Color"/>
+          <input type="range" id="brushSize" min="2" max="20" value="4" title="Size"/>
+          <button class="btn-small" id="clearBoard">Clear</button>
+        </div>
+      </div>
+      <canvas id="whiteboardCanvas"></canvas>
+    </div>
+
+  </div>
+</div>
+
+<script src="room.js"></script>
+</body>
+</html>

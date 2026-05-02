@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ConnectFlow — CodeAlpha</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ── Navbar ── -->
+<nav class="navbar">
+  <div class="nav-logo">⬡ ConnectFlow</div>
+  <div class="nav-right">
+    <span class="user-name" id="navUserName"></span>
+    <button class="btn-logout" id="logoutBtn">Logout</button>
+  </div>
+</nav>
+
+<!-- ── Main ── -->
+<main class="lobby">
+
+  <!-- Hero -->
+  <div class="lobby-hero">
+    <h1>Real-Time Communication</h1>
+    <p>Create or join a room for video calls, screen sharing, chat & whiteboard</p>
+    <div class="hero-actions">
+      <button class="btn-primary" id="createRoomBtn">+ Create Room</button>
+      <button class="btn-secondary" id="joinRoomBtn">🔗 Join Room</button>
+    </div>
+  </div>
+
+  <!-- Rooms List -->
+  <div class="rooms-section">
+    <h2>Active Rooms</h2>
+    <div class="rooms-grid" id="roomsGrid">
+      <div class="loading">Loading rooms...</div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── Create Room Modal ── -->
+<div class="modal hidden" id="createModal">
+  <div class="modal-box">
+    <h3>Create Room</h3>
+    <input type="text" id="roomName" placeholder="Room name"/>
+    <input type="password" id="roomPassword" placeholder="Password (optional)"/>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="cancelCreate">Cancel</button>
+      <button class="btn-primary" id="confirmCreate">Create</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Join Room Modal ── -->
+<div class="modal hidden" id="joinModal">
+  <div class="modal-box">
+    <h3>Join Room</h3>
+    <input type="text" id="joinRoomId" placeholder="Room ID (e.g. A1B2C3D4)"/>
+    <input type="password" id="joinPassword" placeholder="Password (if required)"/>
+    <div id="joinError" class="error-msg hidden"></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="cancelJoin">Cancel</button>
+      <button class="btn-primary" id="confirmJoin">Join</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
